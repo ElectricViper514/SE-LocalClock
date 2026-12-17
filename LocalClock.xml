@@ -1,0 +1,15 @@
+<PluginData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+  <FriendlyName>LocalClock</FriendlyName>
+  <Tooltip>See your PC's local time at the top of the screen while you play.</Tooltip>
+  <Description>LocalClock shows your PC's local time at the top center of the screen while you're in a world. It starts with your Windows time format and shows seconds.
+
+In-game shortcuts
+
+Ctrl + Shift + F9
+Cycle through System, 12-hour (AM/PM), and 24-hour time.
+
+Ctrl + Shift + F10
+Show or hide seconds.
+
+Your choices are saved automatically. Select System to follow your Windows time format again.</Description>
+</PluginData>
