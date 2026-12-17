@@ -20,10 +20,10 @@ namespace LocalClock
     [MySessionComponentDescriptor(MyUpdateOrder.NoUpdate)]
     public sealed class Clock : MySessionComponentBase
     {
-        readonly string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SpaceEngineers", "LocalClock.ini");
+        string path;
         int mode;
         bool seconds = true;
-        bool held;
+
         string display, notice;
         DateTime until;
         long last = -1;
@@ -32,14 +32,29 @@ namespace LocalClock
         public override void LoadData()
         {
             try {
-                if (!File.Exists(path)) return;
-                foreach (string line in File.ReadAllLines(path)) {
-                    if (line == "Format=12") mode = 1;
-                    if (line == "Format=24") mode = 2;
-                    if (line == "Seconds=False") seconds = false;
-                }
+                string root = VRage.FileSystem.MyFileSystem.UserDataPath;
+                path = SettingsPath(root);
+                LoadPreferences(root);
             } catch (IOException) { Warn(); }
               catch (UnauthorizedAccessException) { Warn(); }
+        }
+
+        static string SettingsPath(string root) {
+            return Path.Combine(root, "Storage", "LocalClock.ini");
+        }
+
+        void LoadPreferences(string root) {
+            string legacy = Path.Combine(root, "LocalClock.ini");
+            if (!File.Exists(path) && File.Exists(legacy)) {
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                File.Move(legacy, path);
+            }
+            if (!File.Exists(path)) return;
+            foreach (string line in File.ReadAllLines(path)) {
+                if (line == "Format=12") mode = 1;
+                if (line == "Format=24") mode = 2;
+                if (line == "Seconds=False") seconds = false;
+            }
         }
 
         void Warn() {
@@ -52,6 +67,7 @@ namespace LocalClock
             notice = names[mode] + (seconds ? " + seconds" : " / minutes");
             until = DateTime.UtcNow.AddSeconds(2);
             try {
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
                 File.WriteAllLines(path, new [] { "Format=" + new [] {"System","12","24"}[mode], "Seconds=" + seconds });
             } catch (IOException) { Warn(); }
               catch (UnauthorizedAccessException) { Warn(); }
@@ -73,16 +89,18 @@ namespace LocalClock
         }
 
         public override void Draw() {
+            if (!Sandbox.Game.Gui.MyHud.IsVisible || Sandbox.Game.Gui.MyHud.IsHudMinimal) return;
+
             var input = MyInput.Static;
-            bool combo = input != null && input.IsAnyCtrlKeyPressed() && input.IsAnyShiftKeyPressed();
-            bool f = combo && input.IsKeyPress(MyKeys.F9);
-            bool s = combo && input.IsKeyPress(MyKeys.F10);
-            if (!held && (f || s)) {
-                if (f) mode = (mode + 1) % 3;
-                else seconds = !seconds;
-                Save();
+            if (input != null && input.IsAnyCtrlKeyPressed() && input.IsAnyShiftKeyPressed() && !input.IsAnyAltKeyPressed()) {
+                if (input.IsNewKeyPressed(MyKeys.OemPlus)) {
+                    mode = (mode + 1) % 3;
+                    Save();
+                } else if (input.IsNewKeyPressed(MyKeys.OemQuestion)) {
+                    seconds = !seconds;
+                    Save();
+                }
             }
-            held = f || s;
             var now = DateTime.Now;
             long stamp = now.Ticks / TimeSpan.TicksPerSecond;
             if (stamp != last) {
@@ -101,4 +119,5 @@ namespace LocalClock
         }
     }
 }
+
 
