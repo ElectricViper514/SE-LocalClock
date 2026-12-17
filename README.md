@@ -1,17 +1,38 @@
 # LocalClock
 
-A local-time overlay for Space Engineers 1 by ElectricViper. The clock appears at the top center of the screen in a world. It starts in your Windows time format with seconds visible.
+Keep track of real-world time while playing **Space Engineers 1**. LocalClock shows your PC’s clock at the top center of the screen, with white text and a dark shadow. It follows your Windows clock format and shows seconds on first use.
+
+**[Download LocalClock v1.0.0 for Windows](https://github.com/ElectricViper514/SE-LocalClock/releases/download/v1.0.0/LocalClock-v1.0.0.zip)** · [Release notes](CHANGELOG.md) · [Report a problem](https://github.com/ElectricViper514/SE-LocalClock/issues)
+
+## Install with Pulsar Interim
+
+Tested on Windows with Pulsar Interim 2.4.3 (.NET 10).
+
+1. Close Space Engineers and Pulsar. Extract **LocalClock-v1.0.0.zip** from the download above.
+2. Paste `%APPDATA%\Pulsar\Legacy\Local` into the File Explorer address bar. Pulsar Interim uses the Legacy folder.
+3. Copy **LocalClock.dll** and **LocalClock.xml** directly into that folder. Keep only one copy of the plugin.
+4. Launch Pulsar Interim, enable **LocalClock** in Plugins and restart if prompted.
+5. Load a world and look at the top center of the screen.
+
+If the plugin is missing, check that the DLL is directly inside Local and that you downloaded the release ZIP. GitHub’s automatic source archives contain no compiled DLL.
+
+## Change the display
 
 | Shortcut | Action |
 | --- | --- |
 | Ctrl + Shift + F9 | Cycle through Windows default, 12-hour and 24-hour time |
 | Ctrl + Shift + F10 | Show or hide seconds |
 
-Your choices persist between sessions. To reset them, close the game and delete `%APPDATA%\SpaceEngineers\LocalClock.ini`.
+| Format | Seconds on | Seconds off |
+| --- | --- | --- |
+| 12-hour | 9:05:07 PM | 9:05 PM |
+| 24-hour | 21:05:07 | 21:05 |
 
-## Install on Windows
+Preferences save automatically. To follow Windows again, cycle back to **System**.
 
-Tested with Pulsar Interim 2.4.3 on .NET 10. For a manual install, close the game and copy LocalClock.dll and LocalClock.xml from the binary release to `%APPDATA%\Pulsar\Legacy\Local`. Launch Pulsar Interim and enable LocalClock under Plugins. Restart if prompted. Use only one copy of the plugin.
+## Reset or uninstall
+
+Close the game first. To reset preferences, delete `%APPDATA%\SpaceEngineers\LocalClock.ini`. To uninstall a manual copy, remove LocalClock.dll and LocalClock.xml from the Local folder.
 
 ## Build from source
 
@@ -21,12 +42,8 @@ Install the .NET 10 SDK and Space Engineers 1. From the repository root run the 
 dotnet build -c Release -p:GameBin="D:\SteamLibrary\steamapps\common\SpaceEngineers\Bin64"
 ```
 
-The DLL and optional plugin information XML appear under `bin\Release\net10.0`. Game assemblies are excluded. To uninstall a manual copy, close the game and remove both files from the Local folder.
-
-## 1.0.0
-
-Initial release with local system time, automatic Windows format detection, manual format selection and saved preferences.
+The DLL and optional plugin information XML appear under `bin\Release\net10.0`. Game assemblies are excluded.
 
 ## License
 
-[MIT License](LICENSE) © 2026 ElectricViper514.
+[MIT License](LICENSE) · Copyright (c) 2026 ElectricViper514.
