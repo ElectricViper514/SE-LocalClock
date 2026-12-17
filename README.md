@@ -4,6 +4,8 @@ Keep track of real-world time while playing **Space Engineers 1**. LocalClock sh
 
 **[Download LocalClock v1.0.0 for Windows](https://github.com/ElectricViper514/SE-LocalClock/releases/download/v1.0.0/LocalClock-v1.0.0.zip)** · [Release notes](CHANGELOG.md) · [Report a problem](https://github.com/ElectricViper514/SE-LocalClock/issues)
 
+![LocalClock showing 12:25:24 above a planet in Space Engineers 1](LocalClock.jpg)
+
 ## Install with Pulsar Interim
 
 Tested on Windows with Pulsar Interim 2.4.3 (.NET 10).
@@ -47,3 +49,4 @@ The DLL and optional plugin information XML appear under `bin\Release\net10.0`. 
 ## License
 
 [MIT License](LICENSE) · Copyright (c) 2026 ElectricViper514.
+
