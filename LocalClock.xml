@@ -3,13 +3,16 @@
   <Tooltip>See your PC's local time at the top of the screen while you play.</Tooltip>
   <Description>LocalClock shows your PC's local time at the top center of the screen while you're in a world. It starts with your Windows time format and shows seconds.
 
-In-game shortcuts
+Use the full HUD. The clock hides with the hidden or minimal HUD.
 
-Ctrl + Shift + F9
+In-game shortcuts (main keyboard, US layout)
+
+Ctrl + Shift + =
 Cycle through System, 12-hour (AM/PM), and 24-hour time.
 
-Ctrl + Shift + F10
+Ctrl + Shift + /
 Show or hide seconds.
 
 Your choices are saved automatically. Select System to follow your Windows time format again.</Description>
 </PluginData>
+

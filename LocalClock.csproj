@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>ElectricViper</Authors>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <NuGetAudit>false</NuGetAudit>
@@ -12,3 +12,4 @@
     <Reference Include="$(GameBin)\VRage*.dll;$(GameBin)\Sandbox.Game.dll;$(GameBin)\Sandbox.Graphics.dll;$(GameBin)\Sandbox.Common.dll" Exclude="$(GameBin)\*.XmlSerializers.dll" Private="false" />
   </ItemGroup>
 </Project>
+
